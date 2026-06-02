@@ -1,0 +1,52 @@
+worlds:
+  - world
+right-click-command: "test"
+blocks:
+  stone:
+    0: #default speed when breaking by hand for example
+      speed: 10.0
+      
+    1: #default speed when breaking by upgradable pickaxe
+      speed: 2.0
+    2:
+      price: 100
+      speed: 1.85
+    3:
+      price: 300
+      speed: 1.70
+    4:
+      price: 700
+      speed: 1.55
+    5:
+      price: 1200
+      speed: 1.40
+    6:
+      price: 1800
+      speed: 1.25
+    7:
+      price: 2400
+      speed: 1.10
+    8:
+      price: 310
+      speed: 0.95
+    9:
+      price: 3100
+      speed: 0.80
+    10:
+      price: 3100
+      speed: 0.65
+    11:
+      price: 3100
+      speed: 0.50
+    12:
+      price: 3100
+      speed: 0.35
+    13:
+      price: 3100
+      speed: 0.20
+    14:
+      price: 3100
+      speed: 0.10
+    15:
+      price: 3100
+      speed: 0.0
