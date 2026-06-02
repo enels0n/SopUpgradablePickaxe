@@ -34,7 +34,7 @@ public class ChangeGMAndWorldEvent implements Listener {
 		if(user == null)
 			return;
 		
-		if(e.getPlayer().getWorld().getName().equals("world")) {
+		if(SopUpgradablePickaxe.getInstance().getUserManager().isEnabledWorld(e.getPlayer())) {
 			SopUpgradablePickaxe.getInstance().getUserManager().initPlayer(user);
 		}
 		else {

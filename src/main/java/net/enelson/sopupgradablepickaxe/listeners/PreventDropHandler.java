@@ -3,7 +3,6 @@ package net.enelson.sopupgradablepickaxe.listeners;
 import java.util.Iterator;
 
 import org.bukkit.GameMode;
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -29,10 +28,9 @@ public class PreventDropHandler implements Listener {
 		
 		if(Utils.checkItem(e.getItemDrop().getItemStack())) {
 			e.setCancelled(true);
-			ItemStack test = new ItemStack(Material.AIR);
-			if(e.getPlayer().getInventory().addItem(test).size() != 0) {
-				User user = SopUpgradablePickaxe.getInstance().getUserManager().getUser(e.getPlayer());
-				SopUpgradablePickaxe.getInstance().getUserManager().initPlayer(user);
+			User user = SopUpgradablePickaxe.getInstance().getUserManager().getUser(e.getPlayer());
+			if (user != null) {
+				SopUpgradablePickaxe.getInstance().getUserManager().updatePlayer(user);
 			}
 		}
 	}

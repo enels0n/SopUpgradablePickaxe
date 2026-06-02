@@ -161,7 +161,7 @@ public class StartBlockBreakHandler implements Listener {
 		User user = SopUpgradablePickaxe.getInstance().getUserManager().getUser(player);
 		int level = user.getLevel(block);
 		if(!config.contains("blocks." + block + "." + level)) {
-			level = config.getConfigurationSection("blocks." + block).getKeys(false).size();
+			level = SopUpgradablePickaxe.getInstance().getBlockManager().getMaxLevel(block);
 		}
 		return config.getDouble("blocks." + block + "." + level + ".speed");
 	}

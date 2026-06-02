@@ -15,15 +15,27 @@ import net.enelson.sopupgradablepickaxe.SopUpgradablePickaxe;
 import net.enelson.sopupgradablepickaxe.utils.Utils;
 
 public class RightClickHandler implements Listener {
+
+	private String getRightClickCommand() {
+		String command = SopUpgradablePickaxe.getInstance().getConfigs().getString("right-click-command", "").trim();
+		if (command.startsWith("/")) {
+			command = command.substring(1);
+		}
+		return command;
+	}
 	
 	@EventHandler
 	public void onClick(PlayerInteractEvent e) {
 		if(!Utils.checkItem(e.getPlayer().getInventory().getItemInMainHand()))
 			return;
+		String command = getRightClickCommand();
+		if (command.isEmpty()) {
+			return;
+		}
 		if(e.getAction().equals(Action.RIGHT_CLICK_AIR) ||
 				(e.getAction().equals(Action.RIGHT_CLICK_BLOCK)
 			&& (e.getClickedBlock() == null || !(e.getClickedBlock().getState() instanceof Container)))) {
-			Bukkit.dispatchCommand(e.getPlayer(), SopUpgradablePickaxe.getInstance().getConfigs().getString("right-click-command"));
+			Bukkit.dispatchCommand(e.getPlayer(), command);
 		}
 	}
 	
@@ -32,11 +44,15 @@ public class RightClickHandler implements Listener {
 		if(e.isCancelled() || !(e.getWhoClicked() instanceof Player))
 			return;
 		
+		String command = getRightClickCommand();
+		if (command.isEmpty()) {
+			return;
+		}
 		if(!Utils.checkItem(e.getCurrentItem()) || !e.getAction().equals(InventoryAction.PICKUP_HALF))
 			return;
 		
 		e.setCancelled(true);
-		Bukkit.dispatchCommand(e.getWhoClicked(), SopUpgradablePickaxe.getInstance().getConfigs().getString("right-click-command"));
+		Bukkit.dispatchCommand(e.getWhoClicked(), command);
 	}
 }
 
