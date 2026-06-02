@@ -38,7 +38,7 @@ public class BlockManager {
 	public double getDefaultSpeed(String block, int level) {
 		if(!this.ok)
 			return -1;
-		return SopUpgradablePickaxe.getInstance().getConfigs().getDouble("blocks."+block+".0.price");
+		return SopUpgradablePickaxe.getInstance().getConfigs().getDouble("blocks."+block+".0.speed");
 	}
 	
 	public boolean checkConfig() {

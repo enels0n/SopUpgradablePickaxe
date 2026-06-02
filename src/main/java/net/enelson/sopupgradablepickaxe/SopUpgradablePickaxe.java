@@ -31,6 +31,8 @@ public class SopUpgradablePickaxe extends JavaPlugin {
 		
 		this.blockHardness = (BlockHardnessPlugin) getServer().getPluginManager().getPlugin("BlockHardness");
 		if (this.blockHardness == null) {
+			getLogger().severe("BlockHardness is required. Disabling SopUpgradablePickaxe.");
+			getServer().getPluginManager().disablePlugin(this);
 			return;
 		}
 		
@@ -59,7 +61,7 @@ public class SopUpgradablePickaxe extends JavaPlugin {
 	
 	public void reloadConfigs() {
 		File file = new File(this.getDataFolder(), "config.yml");
-		if (!file.exists()) this.saveResource("config.yml", true);
+		if (!file.exists()) this.saveResource("config.yml", false);
 		this.config = YamlConfiguration.loadConfiguration(file);
 	}
 	
@@ -84,7 +86,9 @@ public class SopUpgradablePickaxe extends JavaPlugin {
 	}
 	
 	public void onDisable() {
-		this.userManager.deInit();
+		if (this.userManager != null) {
+			this.userManager.deInit();
+		}
 	}
 }
 

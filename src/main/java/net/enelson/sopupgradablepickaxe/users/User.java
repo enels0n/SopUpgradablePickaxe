@@ -78,7 +78,7 @@ public class User {
 	}
 
 	public double getSpeed(String block) {
-		return SopUpgradablePickaxe.getInstance().getBlockManager().getSpeed("money_boost", this.getLevel(block));
+		return SopUpgradablePickaxe.getInstance().getBlockManager().getSpeed(block, this.getLevel(block));
 	}
 	
 	public void addLevel(String block, int level) {
