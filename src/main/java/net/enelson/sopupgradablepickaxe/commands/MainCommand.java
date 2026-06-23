@@ -7,6 +7,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 import net.enelson.sopupgradablepickaxe.SopUpgradablePickaxe;
+import net.enelson.sopupgradablepickaxe.event.PickaxeUpgradeEvent;
 import net.enelson.sopupgradablepickaxe.users.User;
 import net.enelson.sopupgradablepickaxe.utils.Utils;
 
@@ -76,6 +77,9 @@ public class MainCommand implements CommandExecutor {
 				}
 
 				int newLevel = user.getLevel(block);
+				if(newLevel > oldLevel) {
+					Bukkit.getPluginManager().callEvent(new PickaxeUpgradeEvent(player, newLevel));
+				}
 				sender.sendMessage(Utils.color("&aThe player's level has been changed. &7(" + block + ": " + oldLevel + " -> " + newLevel + ")"));
 				return true;
 			}
